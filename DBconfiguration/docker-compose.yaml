@@ -1,0 +1,17 @@
+services:
+  postgres:
+    build: . #Construir contenedor usando Dockerfile presente en el directorio actual (.)
+    container_name: EjemploBD # Nombre del contenedor
+    ports:
+      - "5432:5432" # Puerto para conectar desde tu máquina host al contenedor
+    environment:
+      POSTGRES_USER: Admin # Usuario de la base de datos
+      POSTGRES_PASSWORD: pass123 # Contraseña del usuario
+      POSTGRES_DB: tienda # Nombre de la base de datos
+    volumes:
+      - postgres_data:/var/lib/postgresql # Espacio donde lo se conservarán, al detener el contenedor.
+
+
+volumes:
+  postgres_data:
+    driver: local
